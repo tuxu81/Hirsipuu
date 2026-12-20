@@ -44,6 +44,7 @@
 - Use Helmet for security headers and set `Cache-Control: no-store` on API responses.
 - Bound in-memory game storage with a 24-hour TTL and a 1000-game cap, evicting expired or oldest entries.
 - Never expose or log the secret word; keep security logs PII-free.
+- Treat random game IDs as bearer capabilities, not authorization. Validate `gameId` path parameters as UUIDs; malformed IDs must return `400`, and unknown valid UUIDs must return `404`. Real ownership checks are required if accounts or shared games are introduced.
 - Emit structured JSON request logs with timestamp, level, method, statusCode, and duration; never log request bodies or headers.
 - Reassess GDPR and relevant EU requirements if personal data, accounts, analytics, or software distribution are introduced.
 

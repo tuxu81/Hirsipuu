@@ -83,6 +83,8 @@ Requirements: Node.js 22+ and npm.
 
 The frontend calls the backend using `NEXT_PUBLIC_API_URL`, defaulting to `http://localhost:3001/api` for local development.
 
+Game IDs are random UUID bearer capabilities, not user authentication. Malformed IDs return `400`; unknown valid UUIDs return `404`. Real ownership checks are required if accounts or shared games are introduced.
+
 ## Planned structure
 
 ```text

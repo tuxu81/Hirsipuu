@@ -5,6 +5,7 @@ import {
   HttpCode,
   NotFoundException,
   Param,
+  ParseUUIDPipe,
   Post,
 } from '@nestjs/common';
 import { MakeGuess } from '../application/make-guess';
@@ -28,7 +29,7 @@ export class GamesController {
   @Post(':gameId/guesses')
   @HttpCode(200)
   async guess(
-    @Param('gameId') gameId: string,
+    @Param('gameId', new ParseUUIDPipe()) gameId: string,
     @Body() dto: GuessLetterDto,
   ): Promise<PublicGameState> {
     let state: PublicGameState | undefined;
