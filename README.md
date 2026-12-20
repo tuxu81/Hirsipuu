@@ -20,6 +20,7 @@ Hirsipuu/
 │   └── test/
 └── tests/
     └── acceptance/
+        ├── guess-letter.feature
         └── start-game.feature
 ```
 

@@ -37,4 +37,4 @@
 
 ## Current focus
 
-- Define the next acceptance scenario for guessing a letter.
+- Implement the guess-a-letter acceptance test and confirm it fails before implementation.
