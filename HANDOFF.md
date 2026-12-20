@@ -41,7 +41,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Backend development tooling was upgraded to NestJS CLI 12, Jest 30, ts-jest 29.4, and Jest types 30. npm overrides use `glob` 15 and `minimatch` 11; backend `npm audit` reports 0 vulnerabilities.
 - Unit and integration tests are under `backend/test/`; integration coverage includes the game flow, CORS, and post-game guess rejection. Superseded E2E files were removed.
 - Playwright browser acceptance coverage is in `tests/acceptance/game-progress.spec.ts`, with configuration in `playwright.config.ts`; it covers game progress, post-game blocking, and independent games.
-- GitHub Actions CI in `.github/workflows/ci.yml` runs backend tests, the production build, and Playwright acceptance tests on pushes to `main` and pull requests.
+- GitHub Actions CI in `.github/workflows/ci.yml` runs backend tests, the production build, and Playwright acceptance tests on pushes to `main` and pull requests. Actions are pinned to full commit SHAs and target Node.js 24.
 - Local verification passed: frontend/backend health `200`, game start `201` without the word, valid guess `200`, invalid or missing input `400`, unknown game `404`, CORS allow/deny behavior, throttling after 30 requests with `429`, and structured logs.
 - All 29 backend tests and two Playwright acceptance tests pass, and the full production build passes.
 - `backend/Dockerfile` production start uses `node dist/main.js`. Docker is unavailable locally, so the image was not built locally.
