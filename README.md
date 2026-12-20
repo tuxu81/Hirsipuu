@@ -18,6 +18,10 @@ Hirsipuu/
 │   │   ├── domain/
 │   │   └── infrastructure/
 │   └── test/
+│       ├── unit/
+│       ├── jest-e2e.json
+│       ├── jest-unit.json
+│       └── start-game.e2e-spec.ts
 └── tests/
     └── acceptance/
         ├── guess-letter.feature

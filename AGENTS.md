@@ -29,6 +29,7 @@
 ## Tooling and delivery
 
 - Use Playwright for browser acceptance tests.
+- Follow the practical test pyramid: many fast unit tests for domain and application logic, some integration tests for adapters and API wiring, and very few high-level end-to-end tests. Avoid duplicating behavior across levels. Reference: https://martinfowler.com/articles/practical-test-pyramid.html
 - Use GitHub Actions for CI/CD; deployment requires passing CI.
 - Use Terraform for infrastructure as code; do not rely on undocumented manual cloud configuration.
 - Backend default: TypeScript with NestJS; persistence technology remains to be selected before implementation.
