@@ -34,6 +34,7 @@ describe('StartGame', () => {
       gameId: expect.any(String),
       maskedWord: '_____',
       status: GameStatus.InProgress,
+      remainingGuesses: 6,
     });
     expect(result).not.toHaveProperty('word');
     expect(repository.savedGames).toHaveLength(1);

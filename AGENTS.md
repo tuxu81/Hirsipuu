@@ -9,6 +9,7 @@
 
 - Use ATDD: acceptance tests are the executable specification and source of truth for expected behavior.
 - Agree on the acceptance test with the user before implementing a feature.
+- Walk through each feature file with the user and get explicit approval before writing implementation code.
 - Write the acceptance test first and confirm it fails, implement the minimum needed to pass it, then refactor while keeping it green.
 - Never change an acceptance test merely to make an implementation pass; clarify the expected behavior with the user first.
 - Write acceptance tests in business language, focused on user-visible use cases and scenarios; keep API, layer, and infrastructure details in technical documentation rather than Gherkin.
@@ -23,7 +24,7 @@
 - Infrastructure: implement word-retrieval and persistence adapters.
 - Keep the domain independent of HTTP, frontend code, external word APIs, and persistence.
 - The backend owns word retrieval and selection. The frontend must not contain word lists, selection logic, or knowledge of the word source.
-- Keep the secret word on the backend. API responses must expose only public game state and never the secret word. Public fields currently include `gameId`, `maskedWord`, and `status`; `remainingGuesses` will be added when the guess rules are defined.
+- Keep the secret word on the backend. API responses must expose only public game state and never the secret word. Public fields currently include `gameId`, `maskedWord`, `status`, and `remainingGuesses`.
 - Use the domain terms above consistently in code, tests, and documentation.
 
 ## DDD guidance
@@ -65,4 +66,4 @@
 ## Current focus
 
 - Continue from `HANDOFF.md` after a pause or context compaction.
-- Define the next acceptance scenario for remaining guesses and game-over behavior; agree the rules with the user before implementation.
+- Define the next acceptance scenario for displaying remaining guesses and game-over status in the frontend; walk through and approve the feature file before implementation.

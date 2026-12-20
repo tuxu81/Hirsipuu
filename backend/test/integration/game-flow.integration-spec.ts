@@ -25,6 +25,7 @@ describe('Game flow', () => {
     expect(startResponse.body).toMatchObject({
       gameId: expect.any(String),
       maskedWord: '_____',
+      remainingGuesses: 6,
     });
     expect(startResponse.body).not.toHaveProperty('word');
     expect(startResponse.headers['x-content-type-options']).toBe('nosniff');
@@ -41,6 +42,7 @@ describe('Game flow', () => {
       gameId,
       maskedWord: 'K____',
       status: 'IN_PROGRESS',
+      remainingGuesses: 6,
     });
     expect(guessResponse.body).not.toHaveProperty('word');
 
@@ -53,6 +55,7 @@ describe('Game flow', () => {
       gameId,
       maskedWord: 'K____',
       status: 'IN_PROGRESS',
+      remainingGuesses: 5,
     });
     expect(incorrectGuessResponse.body).not.toHaveProperty('word');
 
