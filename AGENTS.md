@@ -15,6 +15,15 @@
 - Write acceptance tests in business language, focused on user-visible use cases and scenarios; keep API, layer, and infrastructure details in technical documentation rather than Gherkin.
 - Use business states and user-visible outcomes in acceptance scenarios; do not use implementation preconditions such as word availability or API fixtures as Given steps.
 
+## Branching strategy
+
+- Use trunk-based development: `main` is always the source of truth and must remain green and deployable.
+- Commit small, well-tested changes directly to `main` when they do not need isolation or review.
+- Use short-lived `feature/<description>` branches for user-visible features or changes that need isolation or review. Open a pull request, require green CI, and merge after review.
+- Use local `spike/<description>` branches for time-boxed experiments. Discard them or promote the useful result into a feature branch; do not merge a spike merely because it works.
+- Rebase feature branches on `main` before merging and delete them after merging.
+- Avoid long-lived `develop`, `release`, or feature branches.
+
 ## Architecture
 
 - Frontend: Next.js with TypeScript. It renders public game state and sends actions only.
@@ -56,7 +65,7 @@
 - Use Terraform for infrastructure as code; do not rely on undocumented manual cloud configuration.
 - Backend default: TypeScript with NestJS; persistence technology remains to be selected before implementation.
 - Keep frameworks and infrastructure interchangeable through ports and adapters, and maintain living documentation so any part can be replaced.
-- Committing changes and pushing them to this repository's `origin/main` branch are pre-authorized and do not require further confirmation.
+- Committing changes and pushing them to this repository's `origin/main` branch are pre-authorized and do not require further confirmation. Pushing short-lived feature branches and opening their pull requests is also pre-authorized.
 
 ## Deployment
 

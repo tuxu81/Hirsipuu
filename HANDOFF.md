@@ -14,6 +14,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Build a Finnish Hangman web application.
 - Use ATDD: acceptance tests in `tests/acceptance/` are the executable specification and source of truth. Agree scenarios with the user before implementation; keep Gherkin in business language.
 - Walk through each feature file with the user and get explicit approval before writing implementation code.
+- Use trunk-based development with short-lived `feature/` branches and local `spike/` branches; see `AGENTS.md` for the branching rules.
 - The current feature files have been reviewed and approved: `start-game.feature`, `guess-letter.feature`, `game-over.feature`, `game-progress.feature`, `play-again.feature`, `reject-post-game-guesses.feature`, and `independent-games.feature`.
 - Use lightweight DDD: `HangmanGame` is the aggregate/entity, `Word` is a validated value object, and `GameStatus` represents business states. Application use cases orchestrate; infrastructure provides adapters.
 - The backend owns Finnish word retrieval, selection, and the secret word. The frontend only renders public state and sends actions; it must not contain word lists, selection logic, or knowledge of the word source.
