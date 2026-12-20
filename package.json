@@ -1,0 +1,14 @@
+{
+  "name": "hirsipuu",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend \"PORT=3001 npm --prefix backend run start:dev\" \"npm --prefix app run dev\"",
+    "dev:backend": "PORT=3001 npm --prefix backend run start:dev",
+    "dev:frontend": "npm --prefix app run dev",
+    "build": "npm --prefix backend run build && npm --prefix app run build",
+    "test": "npm --prefix backend test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -60,7 +60,8 @@
 - Initial staging target: Railway Free. Use `backend/Dockerfile` and Railway dashboard settings; Railway config-as-code is deprecated.
 - Staging healthcheck: `/api/health`.
 - In-memory games reset on sleep/restart; persistent staging storage requires a database later.
+- Local full-stack development uses `npm run dev`: Next.js on port 3000 and NestJS on port 3001.
 
 ## Current focus
 
-- Deploy the backend to Railway Free staging.
+- Define the next acceptance scenario for remaining guesses.

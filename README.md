@@ -12,6 +12,13 @@ Hirsipuu/
 ├── AGENTS.md
 ├── CLAUDE.md
 ├── README.md
+├── package.json
+├── app/
+│   ├── app/
+│   ├── next.config.ts
+│   ├── next-env.d.ts
+│   ├── package.json
+│   └── tsconfig.json
 ├── backend/
 │   ├── .dockerignore
 │   ├── Dockerfile
@@ -33,6 +40,42 @@ Hirsipuu/
         ├── guess-letter.feature
         └── start-game.feature
 ```
+
+## Local development
+
+Requirements: Node.js 22+ and npm.
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   npm --prefix backend ci
+   npm --prefix app ci
+   ```
+
+2. Start the frontend and backend together:
+
+   ```bash
+   npm run dev
+   ```
+
+   - Frontend: http://localhost:3000
+   - Backend: http://localhost:3001
+   - Health check: http://localhost:3001/api/health
+
+3. Run backend tests:
+
+   ```bash
+   npm test
+   ```
+
+4. Build both apps:
+
+   ```bash
+   npm run build
+   ```
+
+The frontend calls the backend using `NEXT_PUBLIC_API_URL`, defaulting to `http://localhost:3001/api` for local development.
 
 ## Planned structure
 
