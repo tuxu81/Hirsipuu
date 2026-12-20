@@ -31,6 +31,12 @@ describe('Game flow', () => {
     expect(startResponse.headers['x-content-type-options']).toBe('nosniff');
     expect(startResponse.headers['x-frame-options']).toBe('SAMEORIGIN');
     expect(startResponse.headers['cache-control']).toBe('no-store');
+    expect(startResponse.headers['cross-origin-embedder-policy']).toBe(
+      'require-corp',
+    );
+    expect(startResponse.headers['cross-origin-resource-policy']).toBe(
+      'same-origin',
+    );
 
     const gameId = startResponse.body.gameId;
     const guessResponse = await request(app.getHttpServer())

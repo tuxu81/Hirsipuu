@@ -14,12 +14,7 @@ export function configureApp(app: INestApplication): void {
 
   (app.getHttpAdapter() as ExpressAdapter).set('trust proxy', trustProxy);
   app.setGlobalPrefix('api');
-  app.use(
-    helmet({
-      crossOriginEmbedderPolicy: false,
-      crossOriginResourcePolicy: { policy: 'cross-origin' },
-    }),
-  );
+  app.use(helmet({ crossOriginEmbedderPolicy: true }));
   app.use((req: Request, res: Response, next: NextFunction) => {
     res.setHeader('Cache-Control', 'no-store');
     next();

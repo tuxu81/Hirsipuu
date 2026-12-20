@@ -50,7 +50,7 @@
 - Validate request DTOs with class-validator and a global ValidationPipe; invalid, missing, or unknown input must return 400, not 500.
 - Apply global throttling of 30 requests per minute per IP.
 - Configure CORS with an explicit frontend origin from `FRONTEND_ORIGIN` (default `http://localhost:3000`); do not use wildcard origins.
-- Use Helmet for security headers and set `Cache-Control: no-store` on API responses.
+- Use Helmet for security headers and set `Cache-Control: no-store` on API responses. Enable COEP `require-corp` and keep CORP `same-origin`.
 - Set frontend security headers including CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `X-Content-Type-Options`; keep CSP compatible with Next.js and derive the API origin from `NEXT_PUBLIC_API_URL`.
 - Bound in-memory game storage with a 24-hour TTL and a 1000-game cap, evicting expired or oldest entries.
 - Never expose or log the secret word; keep security logs PII-free.

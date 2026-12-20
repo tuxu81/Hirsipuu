@@ -42,6 +42,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Game ID path parameters are validated as UUIDs; malformed IDs return `400`, and unknown valid UUIDs return `404`.
 - Request validation rejects unknown body fields with `forbidNonWhitelisted`.
 - Frontend responses include CSP, frame-ancestors, referrer, permissions, and content-type security headers.
+- API responses enable COEP `require-corp` and CORP `same-origin` through Helmet.
 - Backend development tooling was upgraded to NestJS CLI 12, Jest 30, ts-jest 29.4, and Jest types 30. npm overrides use `glob` 15 and `minimatch` 11; backend `npm audit` reports 0 vulnerabilities.
 - Unit and integration tests are under `backend/test/`; integration coverage includes the game flow, CORS, and post-game guess rejection. Superseded E2E files were removed.
 - Playwright browser acceptance coverage is in `tests/acceptance/game-progress.spec.ts`, with configuration in `playwright.config.ts`; it covers game progress, post-game blocking, and independent games.
