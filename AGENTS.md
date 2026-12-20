@@ -55,6 +55,12 @@
 - Keep frameworks and infrastructure interchangeable through ports and adapters, and maintain living documentation so any part can be replaced.
 - Committing changes and pushing them to this repository's `origin/main` branch are pre-authorized and do not require further confirmation.
 
+## Deployment
+
+- Initial staging target: Railway Free. Use `backend/Dockerfile` and Railway dashboard settings; Railway config-as-code is deprecated.
+- Staging healthcheck: `/api/health`.
+- In-memory games reset on sleep/restart; persistent staging storage requires a database later.
+
 ## Current focus
 
-- Define the next acceptance scenario for remaining guesses.
+- Deploy the backend to Railway Free staging.

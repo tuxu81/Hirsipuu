@@ -2,6 +2,7 @@ import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { GamesController } from './api/games.controller';
+import { HealthController } from './api/health.controller';
 import { MakeGuess } from './application/make-guess';
 import { StartGame } from './application/start-game';
 import { GAME_REPOSITORY } from './application/game-repository';
@@ -19,7 +20,7 @@ import { LoggingMiddleware } from './infrastructure/logging.middleware';
       },
     ]),
   ],
-  controllers: [GamesController],
+  controllers: [GamesController, HealthController],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     StartGame,

@@ -14,6 +14,11 @@ describe('Game flow', () => {
   });
 
   it('supports starting a game and guessing letters with validation and security headers', async () => {
+    const healthResponse = await request(app.getHttpServer()).get('/api/health');
+
+    expect(healthResponse.status).toBe(200);
+    expect(healthResponse.body).toEqual({ status: 'ok' });
+
     const startResponse = await request(app.getHttpServer()).post('/api/games');
 
     expect(startResponse.status).toBe(201);
