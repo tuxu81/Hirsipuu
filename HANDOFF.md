@@ -54,7 +54,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 ## Remaining gaps
 
 - Shared-game play across multiple windows is not implemented; each window currently starts an independent game.
-- No authentication or game ownership; random game IDs are validated UUID bearer capabilities, not authorization. Real ownership checks are required for accounts or shared games.
+- Authentication/ownership is intentionally out of scope for the current single-player game; random game IDs are accepted as bearer capabilities. Reassess before accounts or shared games.
 - Persistence is in memory only and resets on restart or sleep.
 - The backend word provider contains only one Finnish word.
 - Terraform and actual Railway deployment are not implemented; the CI workflow is not yet connected to deployment.

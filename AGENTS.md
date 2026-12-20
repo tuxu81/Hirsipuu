@@ -54,7 +54,7 @@
 - Set frontend security headers including CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `X-Content-Type-Options`; keep CSP compatible with Next.js and derive the API origin from `NEXT_PUBLIC_API_URL`.
 - Bound in-memory game storage with a 24-hour TTL and a 1000-game cap, evicting expired or oldest entries.
 - Never expose or log the secret word; keep security logs PII-free.
-- Treat random game IDs as bearer capabilities, not authorization. Validate `gameId` path parameters as UUIDs; malformed IDs must return `400`, and unknown valid UUIDs must return `404`. Real ownership checks are required if accounts or shared games are introduced.
+- Treat random game IDs as bearer capabilities, not authorization. Validate `gameId` path parameters as UUIDs; malformed IDs must return `400`, and unknown valid UUIDs must return `404`. The capability model is accepted for the current single-player game; real ownership checks are required before introducing accounts or shared games.
 - Emit structured JSON request logs with timestamp, level, method, statusCode, and duration; never log request bodies or headers.
 - Reassess GDPR and relevant EU requirements if personal data, accounts, analytics, or software distribution are introduced.
 
