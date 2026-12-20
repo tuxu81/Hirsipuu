@@ -115,4 +115,6 @@ The backend can be deployed to Railway Free using `backend/Dockerfile` and Railw
 5. Enable GitHub autodeploy if desired.
 6. Verify `https://<service>.up.railway.app/api/health`.
 
+The backend trusts one reverse proxy in production by default so per-IP throttling works behind Railway. Set `TRUST_PROXY_HOPS` to override the hop count.
+
 Railway Free sleeps after 5–10 minutes idle and wakes on the next request. In-memory games reset when the service sleeps or restarts; persistent staging storage will require a database later.

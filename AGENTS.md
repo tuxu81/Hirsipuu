@@ -61,6 +61,7 @@
 
 - Initial staging target: Railway Free. Use `backend/Dockerfile` and Railway dashboard settings; Railway config-as-code is deprecated.
 - Staging healthcheck: `/api/health`.
+- In production, trust one reverse proxy by default for per-IP throttling; set `TRUST_PROXY_HOPS` to override.
 - In-memory games reset on sleep/restart; persistent staging storage requires a database later.
 - Local full-stack development uses `npm run dev`: Next.js on port 3000 and NestJS on port 3001.
 
