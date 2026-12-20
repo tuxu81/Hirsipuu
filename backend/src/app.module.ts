@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, MiddlewareConsumer, NestModule } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { GamesController } from './api/games.controller';
@@ -8,6 +8,7 @@ import { GAME_REPOSITORY } from './application/game-repository';
 import { WORD_PROVIDER } from './application/word-provider';
 import { FinnishWordProvider } from './infrastructure/finnish-word-provider';
 import { InMemoryGameRepository } from './infrastructure/in-memory-game-repository';
+import { LoggingMiddleware } from './infrastructure/logging.middleware';
 
 @Module({
   imports: [
@@ -27,4 +28,8 @@ import { InMemoryGameRepository } from './infrastructure/in-memory-game-reposito
     { provide: GAME_REPOSITORY, useClass: InMemoryGameRepository },
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(LoggingMiddleware).forRoutes(GamesController);
+  }
+}

@@ -42,6 +42,7 @@
 - Use Helmet for security headers and set `Cache-Control: no-store` on API responses.
 - Bound in-memory game storage with a 24-hour TTL and a 1000-game cap, evicting expired or oldest entries.
 - Never expose or log the secret word; keep security logs PII-free.
+- Emit structured JSON request logs with timestamp, level, method, statusCode, and duration; never log request bodies or headers.
 - Reassess GDPR and relevant EU requirements if personal data, accounts, analytics, or software distribution are introduced.
 
 ## Tooling and delivery
@@ -56,4 +57,4 @@
 
 ## Current focus
 
-- Add structured logging.
+- Define the next acceptance scenario for an incorrect guess.
