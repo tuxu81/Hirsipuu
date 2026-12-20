@@ -32,6 +32,7 @@
 - Use GitHub Actions for CI/CD; deployment requires passing CI.
 - Use Terraform for infrastructure as code; do not rely on undocumented manual cloud configuration.
 - Backend framework and persistence technology remain to be selected before implementation.
+- Committing changes and pushing them to this repository's `origin/main` branch are pre-authorized and do not require further confirmation.
 
 ## Current focus
 
