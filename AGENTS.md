@@ -57,4 +57,4 @@
 
 ## Current focus
 
-- Define the next acceptance scenario for an incorrect guess.
+- Implement the incorrect-guess acceptance test and confirm it fails before implementation.
