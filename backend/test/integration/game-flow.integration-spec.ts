@@ -59,7 +59,12 @@ describe('Game flow', () => {
     });
     expect(incorrectGuessResponse.body).not.toHaveProperty('word');
 
-    for (const body of [{ letter: 'KK' }, { letter: 1 }, {}]) {
+    for (const body of [
+      { letter: 'KK' },
+      { letter: 1 },
+      {},
+      { letter: 'K', extra: 'unexpected' },
+    ]) {
       const response = await request(app.getHttpServer())
         .post(`/api/games/${gameId}/guesses`)
         .send(body);

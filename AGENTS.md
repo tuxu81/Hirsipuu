@@ -38,7 +38,7 @@
 
 ## Security
 
-- Validate request DTOs with class-validator and a global ValidationPipe; invalid or missing input must return 400, not 500.
+- Validate request DTOs with class-validator and a global ValidationPipe; invalid, missing, or unknown input must return 400, not 500.
 - Apply global throttling of 30 requests per minute per IP.
 - Configure CORS with an explicit frontend origin from `FRONTEND_ORIGIN` (default `http://localhost:3000`); do not use wildcard origins.
 - Use Helmet for security headers and set `Cache-Control: no-store` on API responses.

@@ -39,6 +39,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Security controls implemented: DTO validation returning `400`, global throttling of 30 requests/minute/IP, narrow CORS, Helmet, `Cache-Control: no-store`, and structured JSON logs without bodies, headers, or the secret word.
 - Production trusts one reverse proxy by default for per-IP throttling; `TRUST_PROXY_HOPS` can override the hop count.
 - Game ID path parameters are validated as UUIDs; malformed IDs return `400`, and unknown valid UUIDs return `404`.
+- Request validation rejects unknown body fields with `forbidNonWhitelisted`.
 - Backend development tooling was upgraded to NestJS CLI 12, Jest 30, ts-jest 29.4, and Jest types 30. npm overrides use `glob` 15 and `minimatch` 11; backend `npm audit` reports 0 vulnerabilities.
 - Unit and integration tests are under `backend/test/`; integration coverage includes the game flow, CORS, and post-game guess rejection. Superseded E2E files were removed.
 - Playwright browser acceptance coverage is in `tests/acceptance/game-progress.spec.ts`, with configuration in `playwright.config.ts`; it covers game progress, post-game blocking, and independent games.
