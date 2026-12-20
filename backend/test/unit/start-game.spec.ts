@@ -17,6 +17,10 @@ class FakeGameRepository implements GameRepository {
   save(game: HangmanGame): void {
     this.savedGames.push(game);
   }
+
+  findById(id: string): HangmanGame | undefined {
+    return this.savedGames.find((game) => game.id === id);
+  }
 }
 
 describe('StartGame', () => {

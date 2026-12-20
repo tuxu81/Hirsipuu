@@ -9,4 +9,8 @@ export class InMemoryGameRepository implements GameRepository {
   save(game: HangmanGame): void {
     this.games.set(game.id, game);
   }
+
+  findById(id: string): HangmanGame | undefined {
+    return this.games.get(id);
+  }
 }

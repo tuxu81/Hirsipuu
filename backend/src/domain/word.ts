@@ -15,7 +15,10 @@ export class Word {
     return this.value.length;
   }
 
-  mask(): string {
-    return '_'.repeat(this.length);
+  mask(guessedLetters: ReadonlySet<string> = new Set<string>()): string {
+    return this.value
+      .split('')
+      .map((letter) => (guessedLetters.has(letter) ? letter : '_'))
+      .join('');
   }
 }

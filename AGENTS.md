@@ -46,4 +46,4 @@
 
 ## Current focus
 
-- Implement guess-a-letter behavior to make the acceptance test pass.
+- Define the next acceptance scenario for an incorrect guess.

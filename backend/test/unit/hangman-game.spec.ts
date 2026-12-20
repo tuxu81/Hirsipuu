@@ -10,4 +10,26 @@ describe('HangmanGame', () => {
     expect(game.status).toBe(GameStatus.InProgress);
     expect(game.maskedWord).toBe('_____');
   });
+
+  it('reveals a guessed letter and keeps the other letters hidden', () => {
+    const game = HangmanGame.create('game-1', Word.from('KISSA'));
+
+    game.guessLetter('k');
+
+    expect(game.maskedWord).toBe('K____');
+  });
+
+  it('reveals all occurrences of a guessed letter', () => {
+    const game = HangmanGame.create('game-1', Word.from('KISSA'));
+
+    game.guessLetter('S');
+
+    expect(game.maskedWord).toBe('__SS_');
+  });
+
+  it('rejects guesses that are not a single letter', () => {
+    const game = HangmanGame.create('game-1', Word.from('KISSA'));
+
+    expect(() => game.guessLetter('KK')).toThrow('Guess must be a single letter');
+  });
 });
