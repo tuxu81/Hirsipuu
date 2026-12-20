@@ -5,6 +5,7 @@ export interface PublicGameState {
   gameId: string;
   maskedWord: string;
   status: GameStatus;
+  remainingGuesses: number;
 }
 
 export function toPublicGameState(game: HangmanGame): PublicGameState {
@@ -12,5 +13,6 @@ export function toPublicGameState(game: HangmanGame): PublicGameState {
     gameId: game.id,
     maskedWord: game.maskedWord,
     status: game.status,
+    remainingGuesses: game.remainingGuesses,
   };
 }

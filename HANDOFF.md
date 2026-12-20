@@ -7,8 +7,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - GitHub: https://github.com/tuxu81/Hirsipuu
 - SSH: `git@github.com:tuxu81/Hirsipuu.git`
 - Branch: `main`; committing and pushing to `origin/main` are pre-authorized.
-- Last code commit before this handoff: `be095f6` (`Fix production start path in Dockerfile`).
-- At the pause: clean worktree, no development servers running, local ports 3000 and 3001 free.
+- At the pause: no development servers running, local ports 3000 and 3001 free.
 
 ## Product and development rules
 
@@ -23,32 +22,35 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 
 - Next.js frontend in `app/` and NestJS backend in `backend/`.
 - Root `npm run dev` starts frontend on port 3000 and backend on port 3001.
-- Acceptance features cover starting a game, guessing a correct letter, and guessing an incorrect letter without visible change.
+- Acceptance features cover starting a game, guessing letters, remaining guesses, and game over.
 - API endpoints:
   - `POST /api/games` returns `201`.
   - `POST /api/games/:gameId/guesses` with `{ "letter": "A" }` returns `200`.
   - `GET /api/health` returns health status.
-- Public game responses expose only `gameId`, `maskedWord`, and `status`; the secret word is not exposed.
+- Public game responses expose only `gameId`, `maskedWord`, `status`, and `remainingGuesses`; the secret word is not exposed.
 - The backend word provider currently contains one Finnish word, `KISSA`.
 - The in-memory game repository has a 24-hour TTL and a 1000-game cap.
-- The domain currently tracks guessed letters and masks the word; remaining guesses and game-over rules are not complete.
+- The domain enforces six incorrect guesses, gives no penalty for repeated letters, wins when the final hidden letter is revealed, and loses on the sixth incorrect guess.
+- Guesses after game over are currently ignored by the domain; API behavior for those guesses is not defined.
 - Security controls implemented: DTO validation returning `400`, global throttling of 30 requests/minute/IP, narrow CORS, Helmet, `Cache-Control: no-store`, and structured JSON logs without bodies, headers, or the secret word.
 - Unit and integration tests are under `backend/test/`; integration coverage includes the game flow and CORS. Superseded E2E files were removed.
 - Local verification passed: frontend/backend health `200`, game start `201` without the word, valid guess `200`, invalid or missing input `400`, unknown game `404`, CORS allow/deny behavior, throttling after 30 requests with `429`, and structured logs.
-- `backend/Dockerfile` production start was corrected to `node dist/main.js`. Docker is unavailable locally, so the image was not built locally.
+- All 25 backend tests pass, and the full frontend/backend production build passes.
+- `backend/Dockerfile` production start uses `node dist/main.js`. Docker is unavailable locally, so the image was not built locally.
 
 ## Remaining gaps
 
+- The frontend does not display `remainingGuesses` yet; it currently shows the raw status.
+- Behavior for guesses after game over is not defined.
 - No authentication or game ownership; random game IDs are capability identifiers, not authorization.
-- No guess limits, remaining-guess count, or win/loss/game-over enforcement yet. Do not assume a penalty count without user agreement.
 - Persistence is in memory only and resets on restart or sleep.
 - CI/CD, Terraform, and actual Railway deployment are not implemented.
 - Security output is technical guidance, not legal advice or a compliance certification.
 
 ## Next steps
 
-1. Resume by defining the next acceptance scenario for remaining guesses and game-over behavior with the user; agree the business rules first.
-2. Write the acceptance test, confirm it fails, implement the minimum domain/application changes, and keep unit and integration tests green.
+1. Define acceptance scenarios for displaying remaining guesses and game-over status in the frontend; agree the business language first.
+2. Define how guesses after game over should behave.
 3. Later work: persistent storage, authentication/ownership if needed, CI/CD, Terraform, and Railway Free staging using `backend/Dockerfile`, Root Directory `backend`, and Healthcheck Path `/api/health`.
 
 ## Useful commands
