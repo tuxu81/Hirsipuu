@@ -10,6 +10,7 @@ Project rules are documented in [AGENTS.md](AGENTS.md).
 Hirsipuu/
 ├── .gitignore
 ├── AGENTS.md
+├── CLAUDE.md
 ├── README.md
 ├── backend/
 │   ├── src/
