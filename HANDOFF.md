@@ -39,6 +39,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Security controls implemented: DTO validation returning `400`, global throttling of 30 requests/minute/IP, narrow CORS, Helmet, `Cache-Control: no-store`, and structured JSON logs without bodies, headers, or the secret word.
 - Unit and integration tests are under `backend/test/`; integration coverage includes the game flow, CORS, and post-game guess rejection. Superseded E2E files were removed.
 - Playwright browser acceptance coverage is in `tests/acceptance/game-progress.spec.ts`, with configuration in `playwright.config.ts`; it covers game progress, post-game blocking, and independent games.
+- GitHub Actions CI in `.github/workflows/ci.yml` runs backend tests, the production build, and Playwright acceptance tests on pushes to `main` and pull requests.
 - Local verification passed: frontend/backend health `200`, game start `201` without the word, valid guess `200`, invalid or missing input `400`, unknown game `404`, CORS allow/deny behavior, throttling after 30 requests with `429`, and structured logs.
 - All 28 backend tests and two Playwright acceptance tests pass, and the full production build passes.
 - `backend/Dockerfile` production start uses `node dist/main.js`. Docker is unavailable locally, so the image was not built locally.
@@ -49,13 +50,13 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - No authentication or game ownership; random game IDs are capability identifiers, not authorization.
 - Persistence is in memory only and resets on restart or sleep.
 - The backend word provider contains only one Finnish word.
-- CI/CD, Terraform, and actual Railway deployment are not implemented.
+- Terraform and actual Railway deployment are not implemented; the CI workflow is not yet connected to deployment.
 - Security output is technical guidance, not legal advice or a compliance certification.
 
 ## Next steps
 
 1. Agree the next priority with the user.
-2. Possible later work: persistent storage, authentication/ownership if needed, more Finnish words, CI/CD, Terraform, and Railway Free staging using `backend/Dockerfile`, Root Directory `backend`, and Healthcheck Path `/api/health`.
+2. Possible later work: persistent storage, authentication/ownership if needed, more Finnish words, Terraform, and Railway Free staging using `backend/Dockerfile`, Root Directory `backend`, and Healthcheck Path `/api/health`.
 
 ## Useful commands
 

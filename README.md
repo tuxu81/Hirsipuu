@@ -100,6 +100,10 @@ Hirsipuu/
 └── terraform/               # Infrastructure as code
 ```
 
+## CI
+
+GitHub Actions runs on pushes to `main` and pull requests. The workflow in `.github/workflows/ci.yml` runs backend tests, builds both applications, and runs the Playwright acceptance tests.
+
 ## Staging (Railway Free)
 
 The backend can be deployed to Railway Free using `backend/Dockerfile` and Railway dashboard settings. Railway config-as-code is deprecated, so no `railway.json` is used. Railway Free currently provides $0/month with $5 usage credits and no credit card required.

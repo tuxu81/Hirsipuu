@@ -51,7 +51,7 @@
 
 - Use Playwright for browser acceptance tests; run them with `npm run test:acceptance`.
 - Follow the practical test pyramid: many fast unit tests for domain and application logic, some integration tests for adapters and API wiring, and very few high-level end-to-end tests. Avoid duplicating behavior across levels. Reference: https://martinfowler.com/articles/practical-test-pyramid.html
-- Use GitHub Actions for CI/CD; deployment requires passing CI.
+- Use GitHub Actions for CI/CD; `.github/workflows/ci.yml` runs backend tests, the production build, and Playwright acceptance tests on pushes to `main` and pull requests; deployment requires passing CI.
 - Use Terraform for infrastructure as code; do not rely on undocumented manual cloud configuration.
 - Backend default: TypeScript with NestJS; persistence technology remains to be selected before implementation.
 - Keep frameworks and infrastructure interchangeable through ports and adapters, and maintain living documentation so any part can be replaced.
