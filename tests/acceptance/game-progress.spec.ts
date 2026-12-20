@@ -23,14 +23,27 @@ async function guessLetter(page: Page, letter: string) {
   await expect(page.getByRole('button', { name: 'Guess' })).toBeEnabled();
   await page.getByRole('button', { name: 'Guess' }).click();
   await response;
-  await expect(page.getByLabel('Letter')).toHaveValue('');
+  await expect
+    .poll(async () => {
+      const input = page.getByLabel('Letter');
+      return (await input.count()) === 0 || (await input.inputValue()) === '';
+    })
+    .toBeTruthy();
 }
 
-test('shows remaining guesses and game results', async ({ page, request }) => {
+test('shows game progress and blocks guesses after game over', async ({
+  page,
+  request,
+}) => {
   await expect
     .poll(
-      async () =>
-        (await request.get('http://localhost:3001/api/health')).ok(),
+      async () => {
+        try {
+          return (await request.get('http://localhost:3001/api/health')).ok();
+        } catch {
+          return false;
+        }
+      },
       { timeout: 30000 },
     )
     .toBeTruthy();
@@ -47,10 +60,14 @@ test('shows remaining guesses and game results', async ({ page, request }) => {
     await guessLetter(page, letter);
   }
   await expect(page.getByText('You won!')).toBeVisible();
+  await expect(page.getByLabel('Letter')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'New game' })).toBeVisible();
 
   await startGame(page, 'New game');
   for (const letter of ['X', 'Y', 'Z', 'U', 'Q', 'W']) {
     await guessLetter(page, letter);
   }
   await expect(page.getByText('You lost!')).toBeVisible();
+  await expect(page.getByLabel('Letter')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'New game' })).toBeVisible();
 });

@@ -66,4 +66,4 @@
 ## Current focus
 
 - Continue from `HANDOFF.md` after a pause or context compaction.
-- Define the next acceptance scenario for guesses after game over; walk through and approve the feature file before implementation.
+- Agree the next priority with the user and walk through and approve any new feature file before implementation.

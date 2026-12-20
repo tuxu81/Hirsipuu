@@ -44,7 +44,7 @@ export default function Home() {
 
   async function guessLetter(event: FormEvent) {
     event.preventDefault();
-    if (!game || !letter) return;
+    if (!game || !letter || game.status !== 'IN_PROGRESS') return;
 
     setLoading(true);
     setError(null);
@@ -79,18 +79,20 @@ export default function Home() {
           <p>Word: {game.maskedWord}</p>
           <p>Guesses remaining: {game.remainingGuesses}</p>
           <p>{gameStatusMessage(game.status)}</p>
-          <form onSubmit={(event) => void guessLetter(event)}>
-            <input
-              value={letter}
-              onChange={(event) => setLetter(event.target.value)}
-              maxLength={1}
-              placeholder="Letter"
-              aria-label="Letter"
-            />
-            <button type="submit" disabled={loading || !letter}>
-              Guess
-            </button>
-          </form>
+          {game.status === 'IN_PROGRESS' && (
+            <form onSubmit={(event) => void guessLetter(event)}>
+              <input
+                value={letter}
+                onChange={(event) => setLetter(event.target.value)}
+                maxLength={1}
+                placeholder="Letter"
+                aria-label="Letter"
+              />
+              <button type="submit" disabled={loading || !letter}>
+                Guess
+              </button>
+            </form>
+          )}
           <button onClick={() => void startGame()} disabled={loading}>
             New game
           </button>

@@ -14,7 +14,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Build a Finnish Hangman web application.
 - Use ATDD: acceptance tests in `tests/acceptance/` are the executable specification and source of truth. Agree scenarios with the user before implementation; keep Gherkin in business language.
 - Walk through each feature file with the user and get explicit approval before writing implementation code.
-- The current feature files have been reviewed and approved: `start-game.feature`, `guess-letter.feature`, `game-over.feature`, and `game-progress.feature`.
+- The current feature files have been reviewed and approved: `start-game.feature`, `guess-letter.feature`, `game-over.feature`, `game-progress.feature`, and `play-again.feature`.
 - Use lightweight DDD: `HangmanGame` is the aggregate/entity, `Word` is a validated value object, and `GameStatus` represents business states. Application use cases orchestrate; infrastructure provides adapters.
 - The backend owns Finnish word retrieval, selection, and the secret word. The frontend only renders public state and sends actions; it must not contain word lists, selection logic, or knowledge of the word source.
 - Follow the practical test pyramid: many unit tests, some integration tests, and very few high-level end-to-end tests. The current suite uses unit tests, integration tests, and one Playwright acceptance flow.
@@ -24,8 +24,9 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 
 - Next.js frontend in `app/` and NestJS backend in `backend/`.
 - Root `npm run dev` starts frontend on port 3000 and backend on port 3001.
-- Acceptance features cover starting a game, guessing letters, remaining guesses, game over, and frontend game progress.
+- Acceptance features cover starting a game, guessing letters, remaining guesses, game over, frontend game progress, and playing again after game over.
 - The frontend displays remaining guesses and business-language status messages: `Game in progress`, `You won!`, and `You lost!`.
+- After winning or losing, the frontend hides the guess form and keeps the `New game` button available.
 - API endpoints:
   - `POST /api/games` returns `201`.
   - `POST /api/games/:gameId/guesses` with `{ "letter": "A" }` returns `200`.
@@ -34,26 +35,26 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - The backend word provider currently contains one Finnish word, `KISSA`.
 - The in-memory game repository has a 24-hour TTL and a 1000-game cap.
 - The domain enforces six incorrect guesses, gives no penalty for repeated letters, wins when the final hidden letter is revealed, and loses on the sixth incorrect guess.
-- Guesses after game over are currently ignored by the domain; API behavior for those guesses is not defined.
+- The domain ignores guesses after game over; direct API guesses return the current state without changing it.
 - Security controls implemented: DTO validation returning `400`, global throttling of 30 requests/minute/IP, narrow CORS, Helmet, `Cache-Control: no-store`, and structured JSON logs without bodies, headers, or the secret word.
 - Unit and integration tests are under `backend/test/`; integration coverage includes the game flow and CORS. Superseded E2E files were removed.
 - Playwright browser acceptance coverage is in `tests/acceptance/game-progress.spec.ts`, with configuration in `playwright.config.ts`.
 - Local verification passed: frontend/backend health `200`, game start `201` without the word, valid guess `200`, invalid or missing input `400`, unknown game `404`, CORS allow/deny behavior, throttling after 30 requests with `429`, and structured logs.
-- All 25 backend tests and one Playwright acceptance flow pass, and the full production build passes.
+- All 27 backend tests and one Playwright acceptance flow pass, and the full production build passes.
 - `backend/Dockerfile` production start uses `node dist/main.js`. Docker is unavailable locally, so the image was not built locally.
 
 ## Remaining gaps
 
-- Behavior for guesses after game over is not defined.
 - No authentication or game ownership; random game IDs are capability identifiers, not authorization.
 - Persistence is in memory only and resets on restart or sleep.
+- The backend word provider contains only one Finnish word.
 - CI/CD, Terraform, and actual Railway deployment are not implemented.
 - Security output is technical guidance, not legal advice or a compliance certification.
 
 ## Next steps
 
-1. Define the acceptance scenario for guesses after game over; review and approve the feature file before implementation.
-2. Later work: persistent storage, authentication/ownership if needed, CI/CD, Terraform, and Railway Free staging using `backend/Dockerfile`, Root Directory `backend`, and Healthcheck Path `/api/health`.
+1. Agree the next priority with the user.
+2. Possible later work: persistent storage, authentication/ownership if needed, more Finnish words, CI/CD, Terraform, and Railway Free staging using `backend/Dockerfile`, Root Directory `backend`, and Healthcheck Path `/api/health`.
 
 ## Useful commands
 
