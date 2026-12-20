@@ -39,6 +39,7 @@
 - Validate request DTOs with class-validator and a global ValidationPipe; invalid or missing input must return 400, not 500.
 - Apply global throttling of 30 requests per minute per IP.
 - Configure CORS with an explicit frontend origin from `FRONTEND_ORIGIN` (default `http://localhost:3000`); do not use wildcard origins.
+- Use Helmet for security headers and set `Cache-Control: no-store` on API responses.
 - Bound in-memory game storage with a 24-hour TTL and a 1000-game cap, evicting expired or oldest entries.
 - Never expose or log the secret word; keep security logs PII-free.
 - Reassess GDPR and relevant EU requirements if personal data, accounts, analytics, or software distribution are introduced.
@@ -55,4 +56,4 @@
 
 ## Current focus
 
-- Add security headers and structured logging.
+- Add structured logging.

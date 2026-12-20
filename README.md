@@ -24,6 +24,7 @@ Hirsipuu/
 │       ├── jest-unit.json
 │       ├── cors.e2e-spec.ts
 │       ├── guess-letter.e2e-spec.ts
+│       ├── security-headers.e2e-spec.ts
 │       └── start-game.e2e-spec.ts
 └── tests/
     └── acceptance/
