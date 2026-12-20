@@ -64,4 +64,5 @@
 
 ## Current focus
 
-- Define the next acceptance scenario for remaining guesses.
+- Continue from `HANDOFF.md` after a pause or context compaction.
+- Define the next acceptance scenario for remaining guesses and game-over behavior; agree the rules with the user before implementation.

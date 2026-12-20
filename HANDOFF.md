@@ -1,0 +1,63 @@
+# Continuation handoff
+
+Read `AGENTS.md` first; it is the authoritative project ruleset. This file records the state at a pause so a new session can resume without reconstructing the history.
+
+## Repository
+
+- GitHub: https://github.com/tuxu81/Hirsipuu
+- SSH: `git@github.com:tuxu81/Hirsipuu.git`
+- Branch: `main`; committing and pushing to `origin/main` are pre-authorized.
+- Last code commit before this handoff: `be095f6` (`Fix production start path in Dockerfile`).
+- At the pause: clean worktree, no development servers running, local ports 3000 and 3001 free.
+
+## Product and development rules
+
+- Build a Finnish Hangman web application.
+- Use ATDD: acceptance tests in `tests/acceptance/` are the executable specification and source of truth. Agree scenarios with the user before implementation; keep Gherkin in business language.
+- Use lightweight DDD: `HangmanGame` is the aggregate/entity, `Word` is a validated value object, and `GameStatus` represents business states. Application use cases orchestrate; infrastructure provides adapters.
+- The backend owns Finnish word retrieval, selection, and the secret word. The frontend only renders public state and sends actions; it must not contain word lists, selection logic, or knowledge of the word source.
+- Follow the practical test pyramid: many unit tests, some integration tests, and very few high-level end-to-end tests. The current suite uses unit and integration tests, not high-level E2E tests.
+- Technical, security, and deployment rules live in `AGENTS.md`.
+
+## Implemented
+
+- Next.js frontend in `app/` and NestJS backend in `backend/`.
+- Root `npm run dev` starts frontend on port 3000 and backend on port 3001.
+- Acceptance features cover starting a game, guessing a correct letter, and guessing an incorrect letter without visible change.
+- API endpoints:
+  - `POST /api/games` returns `201`.
+  - `POST /api/games/:gameId/guesses` with `{ "letter": "A" }` returns `200`.
+  - `GET /api/health` returns health status.
+- Public game responses expose only `gameId`, `maskedWord`, and `status`; the secret word is not exposed.
+- The backend word provider currently contains one Finnish word, `KISSA`.
+- The in-memory game repository has a 24-hour TTL and a 1000-game cap.
+- The domain currently tracks guessed letters and masks the word; remaining guesses and game-over rules are not complete.
+- Security controls implemented: DTO validation returning `400`, global throttling of 30 requests/minute/IP, narrow CORS, Helmet, `Cache-Control: no-store`, and structured JSON logs without bodies, headers, or the secret word.
+- Unit and integration tests are under `backend/test/`; integration coverage includes the game flow and CORS. Superseded E2E files were removed.
+- Local verification passed: frontend/backend health `200`, game start `201` without the word, valid guess `200`, invalid or missing input `400`, unknown game `404`, CORS allow/deny behavior, throttling after 30 requests with `429`, and structured logs.
+- `backend/Dockerfile` production start was corrected to `node dist/main.js`. Docker is unavailable locally, so the image was not built locally.
+
+## Remaining gaps
+
+- No authentication or game ownership; random game IDs are capability identifiers, not authorization.
+- No guess limits, remaining-guess count, or win/loss/game-over enforcement yet. Do not assume a penalty count without user agreement.
+- Persistence is in memory only and resets on restart or sleep.
+- CI/CD, Terraform, and actual Railway deployment are not implemented.
+- Security output is technical guidance, not legal advice or a compliance certification.
+
+## Next steps
+
+1. Resume by defining the next acceptance scenario for remaining guesses and game-over behavior with the user; agree the business rules first.
+2. Write the acceptance test, confirm it fails, implement the minimum domain/application changes, and keep unit and integration tests green.
+3. Later work: persistent storage, authentication/ownership if needed, CI/CD, Terraform, and Railway Free staging using `backend/Dockerfile`, Root Directory `backend`, and Healthcheck Path `/api/health`.
+
+## Useful commands
+
+```bash
+npm install
+npm --prefix backend ci
+npm --prefix app ci
+npm run dev
+npm test
+npm run build
+```
