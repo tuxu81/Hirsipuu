@@ -33,7 +33,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
   - `POST /api/games/:gameId/guesses` with `{ "letter": "A" }` returns `200`.
   - `GET /api/health` returns health status.
 - Public game responses expose only `gameId`, `maskedWord`, `status`, and `remainingGuesses`; the secret word is not exposed.
-- The backend word provider currently contains one Finnish word, `KISSA`.
+- The backend word provider contains multiple Finnish words and uses `crypto.randomInt` for selection. `TEST_WORD` can override selection only outside production for deterministic tests.
 - The in-memory game repository has a 24-hour TTL and a 1000-game cap.
 - The domain enforces six incorrect guesses, gives no penalty for repeated letters, wins when the final hidden letter is revealed, and loses on the sixth incorrect guess.
 - The domain rejects guesses after game over with `GameOverError`; the API maps this to HTTP `409 Conflict` and leaves the game state unchanged.
@@ -48,7 +48,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Playwright browser acceptance coverage is in `tests/acceptance/game-progress.spec.ts`, with configuration in `playwright.config.ts`; it covers game progress, post-game blocking, and independent games.
 - GitHub Actions CI in `.github/workflows/ci.yml` runs backend tests, the production build, and Playwright acceptance tests on pushes to `main` and pull requests. Actions are pinned to full commit SHAs and target Node.js 24.
 - Local verification passed: frontend/backend health `200`, game start `201` without the word, valid guess `200`, invalid or missing input `400`, unknown game `404`, CORS allow/deny behavior, throttling after 30 requests with `429`, and structured logs.
-- All 30 backend tests and two Playwright acceptance tests pass, and the full production build passes.
+- All 32 backend tests and two Playwright acceptance tests pass, and the full production build passes.
 - `backend/Dockerfile` production start uses `node dist/main.js`. Docker is unavailable locally, so the image was not built locally.
 
 ## Remaining gaps
