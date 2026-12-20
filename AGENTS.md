@@ -23,7 +23,7 @@
 - Infrastructure: implement word-retrieval and persistence adapters.
 - Keep the domain independent of HTTP, frontend code, external word APIs, and persistence.
 - The backend owns word retrieval and selection. The frontend must not contain word lists, selection logic, or knowledge of the word source.
-- Keep the secret word on the backend. API responses must expose only public game state and never the secret word. Public fields currently include `gameId`, `maskedWord`, `status`, and `remainingGuesses`.
+- Keep the secret word on the backend. API responses must expose only public game state and never the secret word. Public fields currently include `gameId`, `maskedWord`, and `status`; `remainingGuesses` will be added when the guess rules are defined.
 - Use the domain terms above consistently in code, tests, and documentation.
 
 ## DDD guidance
@@ -65,4 +65,4 @@
 ## Current focus
 
 - Continue from `HANDOFF.md` after a pause or context compaction.
-- Define the next acceptance scenario for displaying remaining guesses and game-over status in the frontend; agree the business language with the user before implementation.
+- Define the next acceptance scenario for remaining guesses and game-over behavior; agree the rules with the user before implementation.

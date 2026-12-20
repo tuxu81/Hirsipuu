@@ -15,10 +15,6 @@ export class Word {
     return this.value.length;
   }
 
-  contains(letter: string): boolean {
-    return this.value.includes(letter);
-  }
-
   mask(guessedLetters: ReadonlySet<string> = new Set<string>()): string {
     return this.value
       .split('')

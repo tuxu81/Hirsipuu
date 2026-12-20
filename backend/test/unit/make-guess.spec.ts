@@ -30,7 +30,6 @@ describe('MakeGuess', () => {
       gameId: 'game-1',
       maskedWord: 'K____',
       status: GameStatus.InProgress,
-      remainingGuesses: 6,
     });
     expect(result).not.toHaveProperty('word');
     expect(repository.savedGames).toEqual([game]);
