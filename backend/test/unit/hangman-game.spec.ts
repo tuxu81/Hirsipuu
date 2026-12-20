@@ -27,6 +27,15 @@ describe('HangmanGame', () => {
     expect(game.maskedWord).toBe('__SS_');
   });
 
+  it('does not change the hidden word for a letter not in the word', () => {
+    const game = HangmanGame.create('game-1', Word.from('KISSA'));
+
+    game.guessLetter('K');
+    game.guessLetter('X');
+
+    expect(game.maskedWord).toBe('K____');
+  });
+
   it('rejects guesses that are not a single letter', () => {
     const game = HangmanGame.create('game-1', Word.from('KISSA'));
 

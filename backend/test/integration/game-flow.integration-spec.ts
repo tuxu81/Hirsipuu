@@ -39,6 +39,18 @@ describe('Game flow', () => {
     });
     expect(guessResponse.body).not.toHaveProperty('word');
 
+    const incorrectGuessResponse = await request(app.getHttpServer())
+      .post(`/api/games/${gameId}/guesses`)
+      .send({ letter: 'X' });
+
+    expect(incorrectGuessResponse.status).toBe(200);
+    expect(incorrectGuessResponse.body).toMatchObject({
+      gameId,
+      maskedWord: 'K____',
+      status: 'IN_PROGRESS',
+    });
+    expect(incorrectGuessResponse.body).not.toHaveProperty('word');
+
     for (const body of [{ letter: 'KK' }, { letter: 1 }, {}]) {
       const response = await request(app.getHttpServer())
         .post(`/api/games/${gameId}/guesses`)
