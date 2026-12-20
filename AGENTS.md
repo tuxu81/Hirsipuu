@@ -25,6 +25,7 @@
 - Keep the domain independent of HTTP, frontend code, external word APIs, and persistence.
 - The backend owns word retrieval and selection. The frontend must not contain word lists, selection logic, or knowledge of the word source.
 - Keep the secret word on the backend. API responses must expose only public game state and never the secret word. Public fields currently include `gameId`, `maskedWord`, `status`, and `remainingGuesses`.
+- Guesses on games with `WON` or `LOST` status must return HTTP `409 Conflict` and leave the game state unchanged.
 - Use the domain terms above consistently in code, tests, and documentation.
 
 ## DDD guidance

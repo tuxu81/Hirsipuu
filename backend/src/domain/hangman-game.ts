@@ -1,6 +1,13 @@
 import { GameStatus } from './game-status';
 import { Word } from './word';
 
+export class GameOverError extends Error {
+  constructor() {
+    super('Game is over');
+    this.name = 'GameOverError';
+  }
+}
+
 export class HangmanGame {
   private static readonly maxIncorrectGuesses = 6;
 
@@ -28,7 +35,7 @@ export class HangmanGame {
     }
 
     if (this.currentStatus !== GameStatus.InProgress) {
-      return;
+      throw new GameOverError();
     }
 
     if (this.guessedLetters.has(normalized)) {

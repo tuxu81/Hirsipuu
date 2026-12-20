@@ -14,7 +14,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Build a Finnish Hangman web application.
 - Use ATDD: acceptance tests in `tests/acceptance/` are the executable specification and source of truth. Agree scenarios with the user before implementation; keep Gherkin in business language.
 - Walk through each feature file with the user and get explicit approval before writing implementation code.
-- The current feature files have been reviewed and approved: `start-game.feature`, `guess-letter.feature`, `game-over.feature`, `game-progress.feature`, and `play-again.feature`.
+- The current feature files have been reviewed and approved: `start-game.feature`, `guess-letter.feature`, `game-over.feature`, `game-progress.feature`, `play-again.feature`, and `reject-post-game-guesses.feature`.
 - Use lightweight DDD: `HangmanGame` is the aggregate/entity, `Word` is a validated value object, and `GameStatus` represents business states. Application use cases orchestrate; infrastructure provides adapters.
 - The backend owns Finnish word retrieval, selection, and the secret word. The frontend only renders public state and sends actions; it must not contain word lists, selection logic, or knowledge of the word source.
 - Follow the practical test pyramid: many unit tests, some integration tests, and very few high-level end-to-end tests. The current suite uses unit tests, integration tests, and one Playwright acceptance flow.
@@ -35,12 +35,12 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - The backend word provider currently contains one Finnish word, `KISSA`.
 - The in-memory game repository has a 24-hour TTL and a 1000-game cap.
 - The domain enforces six incorrect guesses, gives no penalty for repeated letters, wins when the final hidden letter is revealed, and loses on the sixth incorrect guess.
-- The domain ignores guesses after game over; direct API guesses return the current state without changing it.
+- The domain rejects guesses after game over with `GameOverError`; the API maps this to HTTP `409 Conflict` and leaves the game state unchanged.
 - Security controls implemented: DTO validation returning `400`, global throttling of 30 requests/minute/IP, narrow CORS, Helmet, `Cache-Control: no-store`, and structured JSON logs without bodies, headers, or the secret word.
-- Unit and integration tests are under `backend/test/`; integration coverage includes the game flow and CORS. Superseded E2E files were removed.
+- Unit and integration tests are under `backend/test/`; integration coverage includes the game flow, CORS, and post-game guess rejection. Superseded E2E files were removed.
 - Playwright browser acceptance coverage is in `tests/acceptance/game-progress.spec.ts`, with configuration in `playwright.config.ts`.
 - Local verification passed: frontend/backend health `200`, game start `201` without the word, valid guess `200`, invalid or missing input `400`, unknown game `404`, CORS allow/deny behavior, throttling after 30 requests with `429`, and structured logs.
-- All 27 backend tests and one Playwright acceptance flow pass, and the full production build passes.
+- All 28 backend tests and one Playwright acceptance flow pass, and the full production build passes.
 - `backend/Dockerfile` production start uses `node dist/main.js`. Docker is unavailable locally, so the image was not built locally.
 
 ## Remaining gaps

@@ -58,26 +58,26 @@ describe('Hangman game rules from game-over.feature', () => {
     expect(game.status).toBe(GameStatus.Won);
   });
 
-  it('does not change a won game when another letter is guessed', () => {
+  it('rejects another letter after winning without changing the game', () => {
     const game = HangmanGame.create('game-1', Word.from('KISSA'));
 
     for (const letter of ['K', 'I', 'S', 'A']) {
       game.guessLetter(letter);
     }
-    game.guessLetter('X');
+    expect(() => game.guessLetter('X')).toThrow('Game is over');
 
     expect(game.status).toBe(GameStatus.Won);
     expect(game.maskedWord).toBe('KISSA');
     expect(game.remainingGuesses).toBe(6);
   });
 
-  it('does not change a lost game when another letter is guessed', () => {
+  it('rejects another letter after losing without changing the game', () => {
     const game = HangmanGame.create('game-1', Word.from('KISSA'));
 
     for (const letter of ['X', 'Y', 'Z', 'U', 'Q', 'W']) {
       game.guessLetter(letter);
     }
-    game.guessLetter('K');
+    expect(() => game.guessLetter('K')).toThrow('Game is over');
 
     expect(game.status).toBe(GameStatus.Lost);
     expect(game.maskedWord).toBe('_____');
