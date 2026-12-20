@@ -34,6 +34,14 @@
 - Match architectural investment to complexity: core game rules get a rich model and unit tests; infrastructure remains replaceable.
 - References: [What is DDD](https://www.arhohuttunen.com/domain-driven-design/), [Entities and value objects](https://www.arhohuttunen.com/domain-driven-design-entities-value-objects/), [Aggregates](https://www.arhohuttunen.com/domain-driven-design-aggregates/), [Repositories and application services](https://www.arhohuttunen.com/domain-driven-design-repositories-application-services/), and [Matching architecture](https://www.arhohuttunen.com/domain-driven-design-matching-architecture/).
 
+## Security
+
+- Validate request DTOs with class-validator and a global ValidationPipe; invalid or missing input must return 400, not 500.
+- Apply global throttling of 30 requests per minute per IP.
+- Bound in-memory game storage with a 24-hour TTL and a 1000-game cap, evicting expired or oldest entries.
+- Never expose or log the secret word; keep security logs PII-free.
+- Reassess GDPR and relevant EU requirements if personal data, accounts, analytics, or software distribution are introduced.
+
 ## Tooling and delivery
 
 - Use Playwright for browser acceptance tests.

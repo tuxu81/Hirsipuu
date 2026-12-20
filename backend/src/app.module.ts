@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { GamesController } from './api/games.controller';
 import { MakeGuess } from './application/make-guess';
 import { StartGame } from './application/start-game';
@@ -8,8 +10,17 @@ import { FinnishWordProvider } from './infrastructure/finnish-word-provider';
 import { InMemoryGameRepository } from './infrastructure/in-memory-game-repository';
 
 @Module({
+  imports: [
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60_000,
+        limit: 30,
+      },
+    ]),
+  ],
   controllers: [GamesController],
   providers: [
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
     StartGame,
     MakeGuess,
     { provide: WORD_PROVIDER, useClass: FinnishWordProvider },

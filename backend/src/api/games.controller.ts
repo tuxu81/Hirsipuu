@@ -9,6 +9,7 @@ import {
 import { MakeGuess } from '../application/make-guess';
 import { PublicGameState } from '../application/public-game-state';
 import { StartGame } from '../application/start-game';
+import { GuessLetterDto } from './guess-letter.dto';
 
 @Controller('games')
 export class GamesController {
@@ -26,9 +27,9 @@ export class GamesController {
   @HttpCode(200)
   async guess(
     @Param('gameId') gameId: string,
-    @Body('letter') letter: string,
+    @Body() dto: GuessLetterDto,
   ): Promise<PublicGameState> {
-    const state = await this.makeGuess.execute(gameId, letter);
+    const state = await this.makeGuess.execute(gameId, dto.letter);
 
     if (!state) {
       throw new NotFoundException(`Game ${gameId} not found`);

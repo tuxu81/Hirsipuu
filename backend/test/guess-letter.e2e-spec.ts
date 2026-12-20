@@ -2,6 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
+import { configureApp } from '../src/app.config';
 
 describe('Guess a letter', () => {
   let app: INestApplication;
@@ -12,7 +13,7 @@ describe('Guess a letter', () => {
     }).compile();
 
     app = moduleRef.createNestApplication();
-    app.setGlobalPrefix('api');
+    configureApp(app);
     await app.init();
   });
 
@@ -38,5 +39,29 @@ describe('Guess a letter', () => {
       status: 'IN_PROGRESS',
     });
     expect(response.body).not.toHaveProperty('word');
+  });
+
+  it('rejects invalid or missing letters with 400', async () => {
+    const startResponse = await request(app.getHttpServer())
+      .post('/api/games')
+      .expect(201);
+
+    const invalidResponse = await request(app.getHttpServer())
+      .post(`/api/games/${startResponse.body.gameId}/guesses`)
+      .send({ letter: 'KK' });
+
+    expect(invalidResponse.status).toBe(400);
+
+    const numericResponse = await request(app.getHttpServer())
+      .post(`/api/games/${startResponse.body.gameId}/guesses`)
+      .send({ letter: 1 });
+
+    expect(numericResponse.status).toBe(400);
+
+    const missingResponse = await request(app.getHttpServer())
+      .post(`/api/games/${startResponse.body.gameId}/guesses`)
+      .send({});
+
+    expect(missingResponse.status).toBe(400);
   });
 });
