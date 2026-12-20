@@ -11,6 +11,13 @@ Hirsipuu/
 ├── .gitignore
 ├── AGENTS.md
 ├── README.md
+├── backend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── application/
+│   │   ├── domain/
+│   │   └── infrastructure/
+│   └── test/
 └── tests/
     └── acceptance/
         └── start-game.feature

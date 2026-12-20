@@ -26,7 +26,7 @@ describe('Start a Hangman game', () => {
     expect(response.status).toBe(201);
     expect(response.body).toMatchObject({
       gameId: expect.any(String),
-      maskedWord: expect.stringMatching(/^_+$/),
+      maskedWord: '_____',
     });
     expect(response.body).not.toHaveProperty('word');
   });

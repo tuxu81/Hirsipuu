@@ -23,7 +23,7 @@
 - Infrastructure: implement word-retrieval and persistence adapters.
 - Keep the domain independent of HTTP, frontend code, external word APIs, and persistence.
 - The backend owns word retrieval and selection. The frontend must not contain word lists, selection logic, or knowledge of the word source.
-- Keep the secret word on the backend. API responses must expose only public game state: `gameId`, `maskedWord`, `remainingGuesses`, and `status`.
+- Keep the secret word on the backend. API responses must expose only public game state and never the secret word. Public fields currently include `gameId`, `maskedWord`, and `status`; `remainingGuesses` will be added when the guess rules are defined.
 - Use the domain terms above consistently in code, tests, and documentation.
 
 ## Tooling and delivery
@@ -37,4 +37,4 @@
 
 ## Current focus
 
-- Define the backend word-supply contract and initial domain model before building the game UI.
+- Define the next acceptance scenario for guessing a letter.
