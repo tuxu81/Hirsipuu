@@ -51,6 +51,7 @@
 - Apply global throttling of 30 requests per minute per IP.
 - Configure CORS with an explicit frontend origin from `FRONTEND_ORIGIN` (default `http://localhost:3000`); do not use wildcard origins.
 - Use Helmet for security headers and set `Cache-Control: no-store` on API responses.
+- Set frontend security headers including CSP, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and `X-Content-Type-Options`; keep CSP compatible with Next.js and derive the API origin from `NEXT_PUBLIC_API_URL`.
 - Bound in-memory game storage with a 24-hour TTL and a 1000-game cap, evicting expired or oldest entries.
 - Never expose or log the secret word; keep security logs PII-free.
 - Treat random game IDs as bearer capabilities, not authorization. Validate `gameId` path parameters as UUIDs; malformed IDs must return `400`, and unknown valid UUIDs must return `404`. Real ownership checks are required if accounts or shared games are introduced.

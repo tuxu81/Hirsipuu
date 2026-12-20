@@ -56,7 +56,13 @@ test('shows game progress and blocks guesses after game over', async ({
 }) => {
   await waitForBackend(request);
 
-  await page.goto('/');
+  const response = await page.goto('/');
+  expect(response?.headers()['content-security-policy']).toContain(
+    "frame-ancestors 'none'",
+  );
+  expect(response?.headers()['x-frame-options']).toBe('DENY');
+  expect(response?.headers()['referrer-policy']).toBe('no-referrer');
+  expect(response?.headers()['permissions-policy']).toContain('camera=()');
   await startGame(page, 'Start game');
   await expect(page.getByText('Guesses remaining: 6')).toBeVisible();
 
