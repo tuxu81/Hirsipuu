@@ -43,7 +43,6 @@
 - `Word` is a value object valid by construction; `HangmanGame` is the aggregate root/entity enforcing game rules.
 - Application services coordinate use cases without business logic; repositories abstract persistence for the game aggregate.
 - Match architectural investment to complexity: core game rules get a rich model and unit tests; infrastructure remains replaceable.
-- References: [What is DDD](https://www.arhohuttunen.com/domain-driven-design/), [Entities and value objects](https://www.arhohuttunen.com/domain-driven-design-entities-value-objects/), [Aggregates](https://www.arhohuttunen.com/domain-driven-design-aggregates/), [Repositories and application services](https://www.arhohuttunen.com/domain-driven-design-repositories-application-services/), and [Matching architecture](https://www.arhohuttunen.com/domain-driven-design-matching-architecture/).
 
 ## Security
 
