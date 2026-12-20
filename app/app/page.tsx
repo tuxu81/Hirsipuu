@@ -8,9 +8,16 @@ interface PublicGameState {
   gameId: string;
   maskedWord: string;
   status: GameStatus;
+  remainingGuesses: number;
 }
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api';
+
+function gameStatusMessage(status: GameStatus): string {
+  if (status === 'WON') return 'You won!';
+  if (status === 'LOST') return 'You lost!';
+  return 'Game in progress';
+}
 
 export default function Home() {
   const [game, setGame] = useState<PublicGameState | null>(null);
@@ -70,7 +77,8 @@ export default function Home() {
       ) : (
         <section>
           <p>Word: {game.maskedWord}</p>
-          <p>Status: {game.status}</p>
+          <p>Guesses remaining: {game.remainingGuesses}</p>
+          <p>{gameStatusMessage(game.status)}</p>
           <form onSubmit={(event) => void guessLetter(event)}>
             <input
               value={letter}

@@ -69,7 +69,13 @@ Requirements: Node.js 22+ and npm.
    npm test
    ```
 
-4. Build both apps:
+4. Run the Playwright browser acceptance flow (starts the development servers if needed):
+
+   ```bash
+   npm run test:acceptance
+   ```
+
+5. Build both apps:
 
    ```bash
    npm run build

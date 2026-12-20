@@ -14,17 +14,18 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Build a Finnish Hangman web application.
 - Use ATDD: acceptance tests in `tests/acceptance/` are the executable specification and source of truth. Agree scenarios with the user before implementation; keep Gherkin in business language.
 - Walk through each feature file with the user and get explicit approval before writing implementation code.
-- The current feature files have been reviewed and approved: `start-game.feature`, `guess-letter.feature`, and `game-over.feature`.
+- The current feature files have been reviewed and approved: `start-game.feature`, `guess-letter.feature`, `game-over.feature`, and `game-progress.feature`.
 - Use lightweight DDD: `HangmanGame` is the aggregate/entity, `Word` is a validated value object, and `GameStatus` represents business states. Application use cases orchestrate; infrastructure provides adapters.
 - The backend owns Finnish word retrieval, selection, and the secret word. The frontend only renders public state and sends actions; it must not contain word lists, selection logic, or knowledge of the word source.
-- Follow the practical test pyramid: many unit tests, some integration tests, and very few high-level end-to-end tests. The current suite uses unit and integration tests, not high-level E2E tests.
+- Follow the practical test pyramid: many unit tests, some integration tests, and very few high-level end-to-end tests. The current suite uses unit tests, integration tests, and one Playwright acceptance flow.
 - Technical, security, and deployment rules live in `AGENTS.md`.
 
 ## Implemented
 
 - Next.js frontend in `app/` and NestJS backend in `backend/`.
 - Root `npm run dev` starts frontend on port 3000 and backend on port 3001.
-- Acceptance features cover starting a game, guessing letters, remaining guesses, and game over.
+- Acceptance features cover starting a game, guessing letters, remaining guesses, game over, and frontend game progress.
+- The frontend displays remaining guesses and business-language status messages: `Game in progress`, `You won!`, and `You lost!`.
 - API endpoints:
   - `POST /api/games` returns `201`.
   - `POST /api/games/:gameId/guesses` with `{ "letter": "A" }` returns `200`.
@@ -36,13 +37,13 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - Guesses after game over are currently ignored by the domain; API behavior for those guesses is not defined.
 - Security controls implemented: DTO validation returning `400`, global throttling of 30 requests/minute/IP, narrow CORS, Helmet, `Cache-Control: no-store`, and structured JSON logs without bodies, headers, or the secret word.
 - Unit and integration tests are under `backend/test/`; integration coverage includes the game flow and CORS. Superseded E2E files were removed.
+- Playwright browser acceptance coverage is in `tests/acceptance/game-progress.spec.ts`, with configuration in `playwright.config.ts`.
 - Local verification passed: frontend/backend health `200`, game start `201` without the word, valid guess `200`, invalid or missing input `400`, unknown game `404`, CORS allow/deny behavior, throttling after 30 requests with `429`, and structured logs.
-- All 25 backend tests pass, and the production backend build passes.
+- All 25 backend tests and one Playwright acceptance flow pass, and the full production build passes.
 - `backend/Dockerfile` production start uses `node dist/main.js`. Docker is unavailable locally, so the image was not built locally.
 
 ## Remaining gaps
 
-- The frontend does not display `remainingGuesses` yet; it currently shows the raw status.
 - Behavior for guesses after game over is not defined.
 - No authentication or game ownership; random game IDs are capability identifiers, not authorization.
 - Persistence is in memory only and resets on restart or sleep.
@@ -51,9 +52,8 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 
 ## Next steps
 
-1. Define acceptance scenarios for displaying remaining guesses and game-over status in the frontend; review and approve the feature file before implementation.
-2. Define how guesses after game over should behave.
-3. Later work: persistent storage, authentication/ownership if needed, CI/CD, Terraform, and Railway Free staging using `backend/Dockerfile`, Root Directory `backend`, and Healthcheck Path `/api/health`.
+1. Define the acceptance scenario for guesses after game over; review and approve the feature file before implementation.
+2. Later work: persistent storage, authentication/ownership if needed, CI/CD, Terraform, and Railway Free staging using `backend/Dockerfile`, Root Directory `backend`, and Healthcheck Path `/api/health`.
 
 ## Useful commands
 
@@ -63,5 +63,6 @@ npm --prefix backend ci
 npm --prefix app ci
 npm run dev
 npm test
+npm run test:acceptance
 npm run build
 ```

@@ -6,9 +6,11 @@
     "dev:backend": "PORT=3001 npm --prefix backend run start:dev",
     "dev:frontend": "npm --prefix app run dev",
     "build": "npm --prefix backend run build && npm --prefix app run build",
-    "test": "npm --prefix backend test"
+    "test": "npm --prefix backend test",
+    "test:acceptance": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "concurrently": "^9.1.0"
   }
 }

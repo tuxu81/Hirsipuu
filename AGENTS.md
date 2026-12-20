@@ -48,7 +48,7 @@
 
 ## Tooling and delivery
 
-- Use Playwright for browser acceptance tests.
+- Use Playwright for browser acceptance tests; run them with `npm run test:acceptance`.
 - Follow the practical test pyramid: many fast unit tests for domain and application logic, some integration tests for adapters and API wiring, and very few high-level end-to-end tests. Avoid duplicating behavior across levels. Reference: https://martinfowler.com/articles/practical-test-pyramid.html
 - Use GitHub Actions for CI/CD; deployment requires passing CI.
 - Use Terraform for infrastructure as code; do not rely on undocumented manual cloud configuration.
@@ -66,4 +66,4 @@
 ## Current focus
 
 - Continue from `HANDOFF.md` after a pause or context compaction.
-- Define the next acceptance scenario for displaying remaining guesses and game-over status in the frontend; walk through and approve the feature file before implementation.
+- Define the next acceptance scenario for guesses after game over; walk through and approve the feature file before implementation.
