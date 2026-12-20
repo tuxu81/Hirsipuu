@@ -46,4 +46,4 @@
 
 ## Current focus
 
-- Implement the guess-a-letter acceptance test and confirm it fails before implementation.
+- Implement guess-a-letter behavior to make the acceptance test pass.

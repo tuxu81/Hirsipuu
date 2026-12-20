@@ -21,6 +21,7 @@ Hirsipuu/
 │       ├── unit/
 │       ├── jest-e2e.json
 │       ├── jest-unit.json
+│       ├── guess-letter.e2e-spec.ts
 │       └── start-game.e2e-spec.ts
 └── tests/
     └── acceptance/
