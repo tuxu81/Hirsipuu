@@ -12,9 +12,35 @@ main {
   margin: 0 auto;
 }
 
-button,
-input {
+button {
   font: inherit;
   margin-right: 0.5rem;
   padding: 0.5rem;
+}
+
+.hangman-drawing {
+  display: block;
+  width: 12rem;
+  margin-bottom: 1rem;
+}
+
+.hangman-drawing line,
+.hangman-drawing circle {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 24rem;
+  margin: 1rem 0;
+}
+
+.keyboard button {
+  margin: 0;
+  min-width: 2rem;
+  padding: 0.4rem;
 }

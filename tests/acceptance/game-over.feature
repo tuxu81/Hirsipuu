@@ -14,6 +14,7 @@ Feature: Finish a Hangman game
     When the player makes the sixth incorrect guess
     Then the game is over
     And the player loses the game
+    And the player sees the word
 
   Scenario: A player reveals the last hidden letter
     Given a game is in progress

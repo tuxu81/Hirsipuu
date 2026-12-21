@@ -38,16 +38,14 @@ async function guessLetter(page: Page, letter: string) {
       candidate.request().method() === 'POST',
   );
 
-  await page.getByLabel('Letter').fill(letter);
-  await expect(page.getByRole('button', { name: 'Guess' })).toBeEnabled();
-  await page.getByRole('button', { name: 'Guess' }).click();
+  await page.getByRole('button', { name: letter, exact: true }).click();
   await response;
-  await expect
-    .poll(async () => {
-      const input = page.getByLabel('Letter');
-      return (await input.count()) === 0 || (await input.inputValue()) === '';
-    })
-    .toBeTruthy();
+}
+
+async function expectKeyboardHidden(page: Page) {
+  await expect(
+    page.getByRole('button', { name: 'K', exact: true }),
+  ).toHaveCount(0);
 }
 
 test('shows game progress and blocks guesses after game over', async ({
@@ -74,7 +72,7 @@ test('shows game progress and blocks guesses after game over', async ({
     await guessLetter(page, letter);
   }
   await expect(page.getByText('You won!')).toBeVisible();
-  await expect(page.getByLabel('Letter')).toHaveCount(0);
+  await expectKeyboardHidden(page);
   await expect(page.getByRole('button', { name: 'New game' })).toBeVisible();
 
   await startGame(page, 'New game');
@@ -82,7 +80,7 @@ test('shows game progress and blocks guesses after game over', async ({
     await guessLetter(page, letter);
   }
   await expect(page.getByText('You lost!')).toBeVisible();
-  await expect(page.getByLabel('Letter')).toHaveCount(0);
+  await expectKeyboardHidden(page);
   await expect(page.getByRole('button', { name: 'New game' })).toBeVisible();
 });
 

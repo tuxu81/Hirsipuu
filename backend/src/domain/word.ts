@@ -19,6 +19,10 @@ export class Word {
     return this.value.includes(letter);
   }
 
+  reveal(): string {
+    return this.value;
+  }
+
   mask(guessedLetters: ReadonlySet<string> = new Set<string>()): string {
     return this.value
       .split('')

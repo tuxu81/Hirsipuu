@@ -72,4 +72,10 @@ export class HangmanGame {
   get maskedWord(): string {
     return this.word.mask(this.guessedLetters);
   }
+
+  get visibleWord(): string {
+    return this.currentStatus === GameStatus.InProgress
+      ? this.maskedWord
+      : this.word.reveal();
+  }
 }

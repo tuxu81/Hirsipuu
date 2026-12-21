@@ -41,4 +41,36 @@ describe('HangmanGame', () => {
 
     expect(() => game.guessLetter('KK')).toThrow('Guess must be a single letter');
   });
+
+  it('keeps the word hidden while the game is in progress', () => {
+    const game = HangmanGame.create('game-1', Word.from('KISSA'));
+
+    game.guessLetter('K');
+    game.guessLetter('X');
+
+    expect(game.visibleWord).toBe('K____');
+  });
+
+  it('reveals the whole word when the player wins', () => {
+    const game = HangmanGame.create('game-1', Word.from('KISSA'));
+
+    for (const letter of ['K', 'I', 'S', 'A']) {
+      game.guessLetter(letter);
+    }
+
+    expect(game.status).toBe(GameStatus.Won);
+    expect(game.visibleWord).toBe('KISSA');
+  });
+
+  it('reveals the whole word when the player loses', () => {
+    const game = HangmanGame.create('game-1', Word.from('KISSA'));
+
+    for (const letter of ['X', 'Y', 'Z', 'U', 'Q', 'W']) {
+      game.guessLetter(letter);
+    }
+
+    expect(game.status).toBe(GameStatus.Lost);
+    expect(game.maskedWord).toBe('_____');
+    expect(game.visibleWord).toBe('KISSA');
+  });
 });

@@ -11,7 +11,7 @@ export interface PublicGameState {
 export function toPublicGameState(game: HangmanGame): PublicGameState {
   return {
     gameId: game.id,
-    maskedWord: game.maskedWord,
+    maskedWord: game.visibleWord,
     status: game.status,
     remainingGuesses: game.remainingGuesses,
   };

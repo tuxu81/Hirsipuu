@@ -1,6 +1,8 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
+import { HangmanDrawing } from './hangman-drawing';
+import { OnScreenKeyboard } from './on-screen-keyboard';
 
 type GameStatus = 'IN_PROGRESS' | 'WON' | 'LOST';
 
@@ -12,6 +14,7 @@ interface PublicGameState {
 }
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001/api';
+const MAX_INCORRECT_GUESSES = 6;
 
 function gameStatusMessage(status: GameStatus): string {
   if (status === 'WON') return 'You won!';
@@ -21,7 +24,7 @@ function gameStatusMessage(status: GameStatus): string {
 
 export default function Home() {
   const [game, setGame] = useState<PublicGameState | null>(null);
-  const [letter, setLetter] = useState('');
+  const [guessedLetters, setGuessedLetters] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -35,6 +38,7 @@ export default function Home() {
         throw new Error(`Start game failed: ${response.status}`);
       }
       setGame((await response.json()) as PublicGameState);
+      setGuessedLetters([]);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to start game');
     } finally {
@@ -42,9 +46,8 @@ export default function Home() {
     }
   }
 
-  async function guessLetter(event: FormEvent) {
-    event.preventDefault();
-    if (!game || !letter || game.status !== 'IN_PROGRESS') return;
+  async function guessLetter(letter: string) {
+    if (!game || game.status !== 'IN_PROGRESS' || loading) return;
 
     setLoading(true);
     setError(null);
@@ -59,13 +62,19 @@ export default function Home() {
         throw new Error(`Guess failed: ${response.status}`);
       }
       setGame((await response.json()) as PublicGameState);
-      setLetter('');
+      setGuessedLetters((previous) =>
+        previous.includes(letter) ? previous : [...previous, letter],
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to guess letter');
     } finally {
       setLoading(false);
     }
   }
+
+  const incorrectGuesses = game
+    ? MAX_INCORRECT_GUESSES - game.remainingGuesses
+    : 0;
 
   return (
     <main>
@@ -76,22 +85,18 @@ export default function Home() {
         </button>
       ) : (
         <section>
+          <HangmanDrawing incorrectGuesses={incorrectGuesses} />
           <p>Word: {game.maskedWord}</p>
           <p>Guesses remaining: {game.remainingGuesses}</p>
           <p>{gameStatusMessage(game.status)}</p>
+          {guessedLetters.length > 0 && (
+            <p>Guessed letters: {guessedLetters.join(', ')}</p>
+          )}
           {game.status === 'IN_PROGRESS' && (
-            <form onSubmit={(event) => void guessLetter(event)}>
-              <input
-                value={letter}
-                onChange={(event) => setLetter(event.target.value)}
-                maxLength={1}
-                placeholder="Letter"
-                aria-label="Letter"
-              />
-              <button type="submit" disabled={loading || !letter}>
-                Guess
-              </button>
-            </form>
+            <OnScreenKeyboard
+              disabled={loading}
+              onGuess={(letter) => void guessLetter(letter)}
+            />
           )}
           <button onClick={() => void startGame()} disabled={loading}>
             New game

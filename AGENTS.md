@@ -33,7 +33,7 @@
 - Infrastructure: implement word-retrieval and persistence adapters.
 - Keep the domain independent of HTTP, frontend code, external word APIs, and persistence.
 - The backend owns word retrieval and selection. The frontend must not contain word lists, selection logic, or knowledge of the word source. Select words with `crypto.randomInt`; `TEST_WORD` may override selection only when `NODE_ENV` is not production for deterministic tests.
-- Keep the secret word on the backend. API responses must expose only public game state and never the secret word. Public fields currently include `gameId`, `maskedWord`, `status`, and `remainingGuesses`.
+- Keep the secret word on the backend. API responses must expose only public game state and never the secret word while the game is in progress; once the game is over (won or lost), the word is revealed in `maskedWord`. Public fields currently include `gameId`, `maskedWord`, `status`, and `remainingGuesses`.
 - Guesses on games with `WON` or `LOST` status must return HTTP `409 Conflict` and leave the game state unchanged.
 - Use the domain terms above consistently in code, tests, and documentation.
 
