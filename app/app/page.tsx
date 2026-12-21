@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { HangmanDrawing } from './hangman-drawing';
 import { OnScreenKeyboard } from './on-screen-keyboard';
 
@@ -46,31 +46,52 @@ export default function Home() {
     }
   }
 
-  async function guessLetter(letter: string) {
-    if (!game || game.status !== 'IN_PROGRESS' || loading) return;
+  const guessLetter = useCallback(
+    async (letter: string) => {
+      if (!game || game.status !== 'IN_PROGRESS' || loading) return;
 
-    setLoading(true);
-    setError(null);
+      setLoading(true);
+      setError(null);
 
-    try {
-      const response = await fetch(`${API_URL}/games/${game.gameId}/guesses`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ letter }),
-      });
-      if (!response.ok) {
-        throw new Error(`Guess failed: ${response.status}`);
+      try {
+        const response = await fetch(`${API_URL}/games/${game.gameId}/guesses`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ letter }),
+        });
+        if (!response.ok) {
+          throw new Error(`Guess failed: ${response.status}`);
+        }
+        setGame((await response.json()) as PublicGameState);
+        setGuessedLetters((previous) =>
+          previous.includes(letter) ? previous : [...previous, letter],
+        );
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : 'Failed to guess letter',
+        );
+      } finally {
+        setLoading(false);
       }
-      setGame((await response.json()) as PublicGameState);
-      setGuessedLetters((previous) =>
-        previous.includes(letter) ? previous : [...previous, letter],
-      );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to guess letter');
-    } finally {
-      setLoading(false);
+    },
+    [game, loading],
+  );
+
+  useEffect(() => {
+    if (!game || game.status !== 'IN_PROGRESS') return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) {
+        return;
+      }
+      const letter = event.key.toUpperCase();
+      if (!/^[A-ZÅÄÖ]$/.test(letter)) return;
+      void guessLetter(letter);
     }
-  }
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [game, guessLetter]);
 
   const incorrectGuesses = game
     ? MAX_INCORRECT_GUESSES - game.remainingGuesses

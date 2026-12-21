@@ -165,6 +165,47 @@ test('shows the complete drawing and reveals the word when the player loses', as
   ).toBeVisible();
 });
 
+test('reveals a letter typed on the physical keyboard', async ({ page }) => {
+  await installFakeBackend(page);
+  await page.goto('/');
+  await startGame(page);
+
+  await page.keyboard.press('Control+k');
+  await expect(page.getByText('Word: _____')).toBeVisible();
+
+  await page.keyboard.press('k');
+
+  await expect(page.getByText('Word: K____')).toBeVisible();
+  await expect(page.getByText('Guessed letters: K')).toBeVisible();
+});
+
+test('counts a typed letter that is not in the word', async ({ page }) => {
+  await installFakeBackend(page);
+  await page.goto('/');
+  await startGame(page);
+
+  await page.keyboard.press('X');
+
+  await expect(page.getByText('Guesses remaining: 5')).toBeVisible();
+  await expect(page.getByTestId('hangman-part')).toHaveCount(1);
+});
+
+test('ignores typed letters after the game is over', async ({ page }) => {
+  await installFakeBackend(page);
+  await page.goto('/');
+  await startGame(page);
+
+  for (const letter of ['K', 'I', 'S', 'A']) {
+    await letterKey(page, letter).click();
+  }
+  await expect(page.getByText('You won!')).toBeVisible();
+
+  await page.keyboard.press('X');
+
+  await expect(page.getByText('You won!')).toBeVisible();
+  await expect(page.getByText('Guessed letters: K, I, S, A')).toBeVisible();
+});
+
 test('shows the whole word and hides the keyboard when the player wins', async ({
   page,
 }) => {

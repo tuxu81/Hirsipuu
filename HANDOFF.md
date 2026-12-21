@@ -38,7 +38,7 @@ Read `AGENTS.md` first; it is the authoritative project ruleset. This file recor
 - The domain enforces six incorrect guesses, gives no penalty for repeated letters, wins when the final hidden letter is revealed, and loses on the sixth incorrect guess.
 - The domain rejects guesses after game over with `GameOverError`; the API maps this to HTTP `409 Conflict` and leaves the game state unchanged.
 - The frontend displays remaining guesses and business-language status messages: `Game in progress`, `You won!`, and `You lost!`. After winning or losing, it hides the on-screen keyboard and keeps `New game` available.
-- The frontend has a full hangman UI: an SVG gallows drawing with six parts that progress with each incorrect guess, an on-screen keyboard (A-Z plus Å, Ä, Ö) that replaces the text input, and a guessed-letters list tracked from the player's own actions. The word is revealed in `maskedWord` once the game is over (domain rule `HangmanGame.visibleWord`).
+- The frontend has a full hangman UI: an SVG gallows drawing with six parts that progress with each incorrect guess, an on-screen keyboard (A-Z plus Å, Ä, Ö) that replaces the text input, and a guessed-letters list tracked from the player's own actions. Players can also type letters directly on the physical keyboard (case-insensitive; browser shortcuts and key repeats are ignored; typing after game over does nothing). The word is revealed in `maskedWord` once the game is over (domain rule `HangmanGame.visibleWord`).
 - Game ID path parameters are validated as UUIDs; malformed IDs return `400`, and unknown valid UUIDs return `404`.
 - Request validation rejects unknown body fields with `forbidNonWhitelisted`.
 - Security controls implemented: strict DTO validation, global throttling of 30 requests/minute/IP, narrow CORS, Helmet, `Cache-Control: no-store`, and structured JSON logs without bodies, headers, IPs, URLs, or secrets.
@@ -81,4 +81,4 @@ npm --prefix backend audit --audit-level=high
 npm --prefix app audit --audit-level=high
 ```
 
-Current verification: lint passes, 35 backend tests pass (30 unit and 5 integration), seven Playwright acceptance tests pass (five contract-stubbed UI tests and two real-backend end-to-end tests), the full production build passes, and all dependency audits report zero vulnerabilities.
+Current verification: lint passes, 35 backend tests pass (30 unit and 5 integration), ten Playwright acceptance tests pass (eight contract-stubbed UI tests and two real-backend end-to-end tests), the full production build passes, and all dependency audits report zero vulnerabilities.
