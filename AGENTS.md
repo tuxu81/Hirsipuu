@@ -46,6 +46,7 @@
 
 ## Security
 
+- Keep security decisions and test coverage mapped in `tests/security-requirements.md`; use `tests/acceptance/security.feature` for business-level security scenarios.
 - Validate request DTOs with class-validator and a global ValidationPipe; invalid, missing, or unknown input must return 400, not 500.
 - Apply global throttling of 30 requests per minute per IP.
 - Configure CORS with an explicit frontend origin from `FRONTEND_ORIGIN` (default `http://localhost:3000`); do not use wildcard origins.
